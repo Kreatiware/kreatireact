@@ -266,8 +266,8 @@
 }
 
 /* Override Select min-width inside filter panel */
-.k-datatable__filter-panel .k-select {
-  min-width: 0;
+.k-datatable__filter-panel {
+  --kreati-select-min-width: 0;
 }
 
 .k-datatable__filter-panel__actions {
@@ -344,12 +344,12 @@
   max-width: 0.0625rem;
 }
 
-.k-datatable__td--editing .k-field-wrapper {
-  margin: 0;
-  min-width: 0;
+.k-datatable__td--editing {
+  --kreati-select-min-width: 0;
 }
 
-.k-datatable__td--editing .k-select {
+.k-datatable__td--editing .k-field {
+  margin: 0;
   min-width: 0;
 }
 
@@ -494,23 +494,17 @@
 }
 
 .k-datatable__rows-per-page {
+  --kreati-select-min-width: 0;
   max-width: 4rem;
-}
-
-.k-datatable__rows-per-page .k-select {
-  min-width: 0;
-  min-height: unset;
 }
 
 .k-datatable__rows-per-page .k-select__trigger {
   height: 1.625rem;
-  min-height: unset;
-  padding: 0 var(--kreati-space-2);
   font-size: var(--kreati-font-size-xs);
 }
 
-.k-datatable__rows-per-page .k-field-wrapper {
-  margin: 0;
+.k-datatable__rows-per-page .k-select__trigger-inner {
+  padding: 0 var(--kreati-space-2);
 }
 
 .k-datatable__page-info {

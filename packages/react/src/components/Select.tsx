@@ -733,7 +733,7 @@ export const Select = ({
 
   if (!hasWrapper) {
     return (
-      <div ref={wrapperRef} className={wrapperClasses}>
+      <div ref={wrapperRef} className={wrapperClasses} style={style}>
         {containerEl}
         {dropdownPanel}
         {name && (
@@ -744,7 +744,7 @@ export const Select = ({
   }
 
   return (
-    <div ref={wrapperRef} className={wrapperClasses}>
+    <div ref={wrapperRef} className={wrapperClasses} style={style}>
       <FieldWrapper
         label={label}
         htmlFor={selectId}

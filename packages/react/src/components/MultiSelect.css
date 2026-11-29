@@ -5,6 +5,7 @@
   display: inline-flex;
   flex-direction: column;
   font-family: var(--kreati-font-family);
+  min-width: min(var(--kreati-select-min-width), 100%);
 }
 
 .k-multiselect--full-width {
@@ -394,11 +395,27 @@
   border-color: var(--kreati-severity-danger);
 }
 .k-multiselect__trigger--error .k-multiselect__icon,
-.k-multiselect__trigger--error .k-multiselect__chevron {
+.k-multiselect__trigger--error .k-multiselect__chevron,
+.k-multiselect__trigger--error:focus:not(.k-multiselect__trigger--disabled)
+  .k-multiselect__icon,
+.k-multiselect__trigger--error:focus:not(.k-multiselect__trigger--disabled)
+  .k-multiselect__chevron,
+.k-multiselect__trigger--error.k-multiselect__trigger--open:not(
+    .k-multiselect__trigger--disabled
+  )
+  .k-multiselect__icon,
+.k-multiselect__trigger--error.k-multiselect__trigger--open:not(
+    .k-multiselect__trigger--disabled
+  )
+  .k-multiselect__chevron {
   color: var(--kreati-severity-danger);
 }
-.k-multiselect__trigger--error:focus,
-.k-multiselect__trigger--error.k-multiselect__trigger--open {
+.k-multiselect__trigger--error:focus:not(.k-multiselect__trigger--disabled):not(
+    .k-multiselect__trigger--readonly
+  ),
+.k-multiselect__trigger--error.k-multiselect__trigger--open:not(
+    .k-multiselect__trigger--disabled
+  ):not(.k-multiselect__trigger--readonly) {
   border-color: var(--kreati-severity-danger);
   border-width: 0.1875rem;
 }
@@ -410,11 +427,27 @@
   border-color: var(--kreati-severity-success);
 }
 .k-multiselect__trigger--success .k-multiselect__icon,
-.k-multiselect__trigger--success .k-multiselect__chevron {
+.k-multiselect__trigger--success .k-multiselect__chevron,
+.k-multiselect__trigger--success:focus:not(.k-multiselect__trigger--disabled)
+  .k-multiselect__icon,
+.k-multiselect__trigger--success:focus:not(.k-multiselect__trigger--disabled)
+  .k-multiselect__chevron,
+.k-multiselect__trigger--success.k-multiselect__trigger--open:not(
+    .k-multiselect__trigger--disabled
+  )
+  .k-multiselect__icon,
+.k-multiselect__trigger--success.k-multiselect__trigger--open:not(
+    .k-multiselect__trigger--disabled
+  )
+  .k-multiselect__chevron {
   color: var(--kreati-severity-success);
 }
-.k-multiselect__trigger--success:focus,
-.k-multiselect__trigger--success.k-multiselect__trigger--open {
+.k-multiselect__trigger--success:focus:not(
+    .k-multiselect__trigger--disabled
+  ):not(.k-multiselect__trigger--readonly),
+.k-multiselect__trigger--success.k-multiselect__trigger--open:not(
+    .k-multiselect__trigger--disabled
+  ):not(.k-multiselect__trigger--readonly) {
   border-color: var(--kreati-severity-success);
   border-width: 0.1875rem;
 }

@@ -225,7 +225,9 @@
   color: var(--kreati-severity-primary);
 }
 
-.k-input__container--error:focus-within:not(.k-input__container--disabled) {
+.k-input__container--error:focus-within:not(.k-input__container--disabled):not(
+    .k-input__container--readonly
+  ) {
   border-color: var(--kreati-severity-danger);
   box-shadow: 0 0 0 2px var(--kreati-severity-danger-light);
 }
@@ -235,7 +237,9 @@
   color: var(--kreati-severity-danger);
 }
 
-.k-input__container--success:focus-within:not(.k-input__container--disabled) {
+.k-input__container--success:focus-within:not(
+    .k-input__container--disabled
+  ):not(.k-input__container--readonly) {
   border-color: var(--kreati-severity-success);
   box-shadow: 0 0 0 2px var(--kreati-severity-success-light);
 }
@@ -499,11 +503,16 @@
 .k-input__fieldset--error {
   border-color: var(--kreati-severity-danger);
 }
-.k-input__fieldset--error .k-input__icon {
+.k-input__fieldset--error .k-input__icon,
+.k-input__fieldset--error:focus-within:not(.k-input__fieldset--disabled)
+  .k-input__icon {
   color: var(--kreati-severity-danger);
 }
 
-.k-input__fieldset--error:focus-within {
+/* Same specificity as the generic focus rule so error wins */
+.k-input__fieldset--error:focus-within:not(.k-input__fieldset--disabled):not(
+    .k-input__fieldset--readonly
+  ) {
   border-color: var(--kreati-severity-danger);
   border-width: 0.1875rem;
 }
@@ -520,11 +529,15 @@
 .k-input__fieldset--success {
   border-color: var(--kreati-severity-success);
 }
-.k-input__fieldset--success .k-input__icon {
+.k-input__fieldset--success .k-input__icon,
+.k-input__fieldset--success:focus-within:not(.k-input__fieldset--disabled)
+  .k-input__icon {
   color: var(--kreati-severity-success);
 }
 
-.k-input__fieldset--success:focus-within {
+.k-input__fieldset--success:focus-within:not(.k-input__fieldset--disabled):not(
+    .k-input__fieldset--readonly
+  ) {
   border-color: var(--kreati-severity-success);
   border-width: 0.1875rem;
 }

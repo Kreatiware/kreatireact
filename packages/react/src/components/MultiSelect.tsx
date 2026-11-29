@@ -947,7 +947,7 @@ export const MultiSelect = ({
 
   if (!hasWrapper)
     return (
-      <div ref={wrapperRef} className={wrapperClasses}>
+      <div ref={wrapperRef} className={wrapperClasses} style={style}>
         {containerEl}
         {dropdownPanel}
         {hiddenInputs}
@@ -955,7 +955,7 @@ export const MultiSelect = ({
     );
 
   return (
-    <div ref={wrapperRef} className={wrapperClasses}>
+    <div ref={wrapperRef} className={wrapperClasses} style={style}>
       <FieldWrapper
         label={label}
         htmlFor={selectId}

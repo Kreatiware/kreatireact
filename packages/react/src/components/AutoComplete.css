@@ -107,11 +107,17 @@
 }
 
 .k-autocomplete__tokens--error:focus-within {
+  border-color: var(--kreati-severity-danger);
   box-shadow: 0 0 0 1px var(--kreati-severity-danger);
 }
 
 .k-autocomplete__tokens--success {
   border-color: var(--kreati-severity-success);
+}
+
+.k-autocomplete__tokens--success:focus-within {
+  border-color: var(--kreati-severity-success);
+  box-shadow: 0 0 0 1px var(--kreati-severity-success);
 }
 
 .k-autocomplete__tokens--disabled {

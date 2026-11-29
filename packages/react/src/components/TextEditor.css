@@ -19,7 +19,7 @@
 .k-te--error {
   border-color: var(--kreati-severity-danger);
 }
-.k-te--error:focus-within {
+.k-te--error:focus-within:not(.k-te--disabled):not(.k-te--readonly) {
   border-color: var(--kreati-severity-danger);
   box-shadow: 0 0 0 2px var(--kreati-severity-danger-light);
 }
@@ -27,7 +27,7 @@
 .k-te--success {
   border-color: var(--kreati-severity-success);
 }
-.k-te--success:focus-within {
+.k-te--success:focus-within:not(.k-te--disabled):not(.k-te--readonly) {
   border-color: var(--kreati-severity-success);
   box-shadow: 0 0 0 2px var(--kreati-severity-success-light);
 }

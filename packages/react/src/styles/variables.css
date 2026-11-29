@@ -435,6 +435,7 @@
   --kreati-field-helper-gap: var(--kreati-space-1);
 
   /* ─── Component Tokens — Select ─────────────────────────────────────── */
+  --kreati-select-min-width: 12.5rem;
   --kreati-select-dropdown-max-height: 16rem;
   --kreati-select-option-padding: var(--kreati-space-2) var(--kreati-space-3);
   --kreati-select-option-hover-bg: var(--kreati-primary-alpha-6);

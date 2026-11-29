@@ -647,11 +647,21 @@
 .k-calendar__trigger--error {
   border-color: var(--kreati-severity-danger);
 }
-.k-calendar__trigger--error .k-calendar__input-icon {
+.k-calendar__trigger--error .k-calendar__input-icon,
+.k-calendar__trigger--error:focus:not(.k-calendar__trigger--disabled)
+  .k-calendar__input-icon,
+.k-calendar__trigger--error.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  )
+  .k-calendar__input-icon {
   color: var(--kreati-severity-danger);
 }
-.k-calendar__trigger--error:focus,
-.k-calendar__trigger--error.k-calendar__trigger--open {
+.k-calendar__trigger--error:focus:not(.k-calendar__trigger--disabled):not(
+    .k-calendar__trigger--readonly
+  ),
+.k-calendar__trigger--error.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  ):not(.k-calendar__trigger--readonly) {
   border-color: var(--kreati-severity-danger);
   border-width: 0.1875rem;
 }
@@ -662,11 +672,21 @@
 .k-calendar__trigger--success {
   border-color: var(--kreati-severity-success);
 }
-.k-calendar__trigger--success .k-calendar__input-icon {
+.k-calendar__trigger--success .k-calendar__input-icon,
+.k-calendar__trigger--success:focus:not(.k-calendar__trigger--disabled)
+  .k-calendar__input-icon,
+.k-calendar__trigger--success.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  )
+  .k-calendar__input-icon {
   color: var(--kreati-severity-success);
 }
-.k-calendar__trigger--success:focus,
-.k-calendar__trigger--success.k-calendar__trigger--open {
+.k-calendar__trigger--success:focus:not(.k-calendar__trigger--disabled):not(
+    .k-calendar__trigger--readonly
+  ),
+.k-calendar__trigger--success.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  ):not(.k-calendar__trigger--readonly) {
   border-color: var(--kreati-severity-success);
   border-width: 0.1875rem;
 }

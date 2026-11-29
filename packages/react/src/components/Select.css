@@ -5,6 +5,7 @@
   display: inline-flex;
   flex-direction: column;
   font-family: var(--kreati-font-family);
+  min-width: min(var(--kreati-select-min-width), 100%);
 }
 
 .k-select--full-width {
@@ -372,15 +373,29 @@
 .k-select__trigger--error {
   border-color: var(--kreati-severity-danger);
 }
-.k-select__trigger--error .k-select__icon {
-  color: var(--kreati-severity-danger);
-}
-.k-select__trigger--error .k-select__chevron {
+.k-select__trigger--error .k-select__icon,
+.k-select__trigger--error .k-select__chevron,
+.k-select__trigger--error:focus:not(.k-select__trigger--disabled)
+  .k-select__icon,
+.k-select__trigger--error:focus:not(.k-select__trigger--disabled)
+  .k-select__chevron,
+.k-select__trigger--error.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  )
+  .k-select__icon,
+.k-select__trigger--error.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  )
+  .k-select__chevron {
   color: var(--kreati-severity-danger);
 }
 
-.k-select__trigger--error:focus,
-.k-select__trigger--error.k-select__trigger--open {
+.k-select__trigger--error:focus:not(.k-select__trigger--disabled):not(
+    .k-select__trigger--readonly
+  ),
+.k-select__trigger--error.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  ):not(.k-select__trigger--readonly) {
   border-color: var(--kreati-severity-danger);
   border-width: 0.1875rem;
 }
@@ -395,15 +410,29 @@
 .k-select__trigger--success {
   border-color: var(--kreati-severity-success);
 }
-.k-select__trigger--success .k-select__icon {
-  color: var(--kreati-severity-success);
-}
-.k-select__trigger--success .k-select__chevron {
+.k-select__trigger--success .k-select__icon,
+.k-select__trigger--success .k-select__chevron,
+.k-select__trigger--success:focus:not(.k-select__trigger--disabled)
+  .k-select__icon,
+.k-select__trigger--success:focus:not(.k-select__trigger--disabled)
+  .k-select__chevron,
+.k-select__trigger--success.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  )
+  .k-select__icon,
+.k-select__trigger--success.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  )
+  .k-select__chevron {
   color: var(--kreati-severity-success);
 }
 
-.k-select__trigger--success:focus,
-.k-select__trigger--success.k-select__trigger--open {
+.k-select__trigger--success:focus:not(.k-select__trigger--disabled):not(
+    .k-select__trigger--readonly
+  ),
+.k-select__trigger--success.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  ):not(.k-select__trigger--readonly) {
   border-color: var(--kreati-severity-success);
   border-width: 0.1875rem;
 }
