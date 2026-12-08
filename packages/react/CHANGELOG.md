@@ -1,5 +1,11 @@
 # @kreatiware/react
 
+## 1.3.5
+
+### Patch Changes
+
+- c8350c1: Reserve the SideMenu selection background for top-level items. Nested selections use the active text color and weight, while expanded subsections keep their neutral styling.
+
 ## 1.3.4
 
 ### Patch Changes
