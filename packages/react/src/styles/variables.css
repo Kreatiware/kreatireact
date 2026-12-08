@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-kreati-theme="light"] {
   /* ─── Colors — Primary ──────────────────────────────────────────────── */
   --kreati-primary-50: #deeff7;
   --kreati-primary-100: #b3d9ed;
