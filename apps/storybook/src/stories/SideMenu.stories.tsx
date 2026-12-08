@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { SideMenu } from '../../../../packages/react/src/components/SideMenu';
 import { renderMenuIcon } from '../../../../packages/react/src/components/resolveIcon';
 import { Drawer } from '../../../../packages/react/src/components/Drawer';
@@ -84,6 +85,29 @@ export const DeepNesting: Story = {
         <SideMenu items={items} activeKey={active} onItemSelect={(key) => setActive(key)} />
       </div>
     );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const item = (name: string) => canvas.getByRole('treeitem', { name });
+    const settings = item('Settings');
+    await userEvent.click(settings);
+    const appearance = item('Appearance');
+    await userEvent.click(appearance);
+    const theme = item('Theme');
+    await userEvent.click(theme);
+    await userEvent.unhover(theme);
+    const fonts = item('Fonts');
+    await expect(theme).toHaveAttribute('aria-selected', 'true');
+    await expect(appearance).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(() => {
+      const neutral = getComputedStyle(fonts);
+      expect(getComputedStyle(settings).backgroundColor).not.toBe(neutral.backgroundColor);
+      expect(getComputedStyle(appearance).backgroundColor).toBe(neutral.backgroundColor);
+      expect(getComputedStyle(theme).backgroundColor).toBe(neutral.backgroundColor);
+      expect(getComputedStyle(appearance).color).toBe(neutral.color);
+      expect(getComputedStyle(theme).color).not.toBe(neutral.color);
+      expect(getComputedStyle(theme).fontWeight).not.toBe(neutral.fontWeight);
+    });
   },
 };
 

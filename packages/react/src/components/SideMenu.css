@@ -53,10 +53,6 @@
 }
 
 .k-sidemenu__item--active {
-  background: var(
-    --kreati-sidemenu-active-bg,
-    var(--kreati-primary-50, #e0f2fe)
-  );
   color: var(--kreati-sidemenu-active-color, var(--kreati-primary-500));
   font-weight: var(
     --kreati-sidemenu-active-font-weight,
@@ -77,8 +73,7 @@
   );
 }
 
-.k-sidemenu__item--expanded,
-.k-sidemenu__item--expanded:hover {
+.k-sidemenu__list > li > :is(.k-sidemenu__item--active, .k-sidemenu__item--expanded) {
   background: var(
     --kreati-sidemenu-active-bg,
     var(--kreati-primary-50, #e0f2fe)
