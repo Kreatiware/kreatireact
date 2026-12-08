@@ -1,5 +1,11 @@
 # @kreatiware/react
 
+## 1.4.0
+
+### Minor Changes
+
+- 29d9cd6: Add `[data-kreati-theme="light"]` alongside `:root` so the light theme can be scoped to a container for isolated previews, matching the other themes.
+
 ## 1.3.5
 
 ### Patch Changes
