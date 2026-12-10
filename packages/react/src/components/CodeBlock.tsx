@@ -144,8 +144,11 @@ const tokenizeJS = (code: string, keywords: RegExp): Token[] => {
       !/[a-zA-Z0-9_$"'`/=+\-*<>!&|^~?%{}()[\];:.,@#]/.test(code[j])
     )
       j++;
-    tokens.push({ type: "plain", value: code.slice(i, j || i + 1) });
-    i = j || i + 1;
+    // Always consume at least one char: a digit not matched by the number
+    // branch (e.g. `a%2`, `#1`) would otherwise leave j === i forever.
+    const end = j > i ? j : i + 1;
+    tokens.push({ type: "plain", value: code.slice(i, end) });
+    i = end;
   }
   return tokens;
 };
@@ -208,8 +211,11 @@ const tokenizeCSS = (code: string): Token[] => {
     }
     let j = i;
     while (j < code.length && !/[a-zA-Z0-9_"'`/{};:,.()-]/.test(code[j])) j++;
-    tokens.push({ type: "plain", value: code.slice(i, j || i + 1) });
-    i = j || i + 1;
+    // Always consume at least one char: a `/` that does not open a comment
+    // or a backtick would otherwise leave j === i forever.
+    const end = j > i ? j : i + 1;
+    tokens.push({ type: "plain", value: code.slice(i, end) });
+    i = end;
   }
   return tokens;
 };
@@ -339,7 +345,8 @@ const tokenizeJSON = (code: string): Token[] => {
   return tokens;
 };
 
-const tokenize = (code: string, language: CodeLanguage): Token[] => {
+/** @internal Exported for unit tests only; not part of the public API. */
+export const tokenize = (code: string, language: CodeLanguage): Token[] => {
   switch (language) {
     case "javascript":
       return tokenizeJS(code, JS_KEYWORDS);

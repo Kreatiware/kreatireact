@@ -93,13 +93,13 @@
   --kreati-severity-info-light: #ecf0fa;
   --kreati-severity-info-light-hover: #d0daf2;
 
-  /* ─── Severity: Warning (brand golden) ────── */
-  --kreati-severity-warning: #dab000;
-  --kreati-severity-warning-hover: #c09b00;
-  --kreati-severity-warning-active: #a68600;
+  /* ─── Severity: Warning (warm amber) ──────── */
+  --kreati-severity-warning: #d9861a;
+  --kreati-severity-warning-hover: #bf7617;
+  --kreati-severity-warning-active: #b06d15;
   --kreati-severity-warning-text: #121210;
-  --kreati-severity-warning-light: #fdf6d9;
-  --kreati-severity-warning-light-hover: #faedb3;
+  --kreati-severity-warning-light: #f9eddd;
+  --kreati-severity-warning-light-hover: #f4dbbb;
 
   /* ─── Severity: Help (creative purple) ────── */
   --kreati-severity-help: #7040b5;

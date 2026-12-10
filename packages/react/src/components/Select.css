@@ -32,7 +32,10 @@
   border-radius: var(--kreati-radius-sm);
   background-color: transparent;
   font-family: var(--kreati-font-family);
-  transition: var(--kreati-transition);
+  transition:
+    var(--kreati-transition),
+    border-width 0s,
+    padding 0s;
   box-sizing: border-box;
   cursor: pointer;
   outline: none;
@@ -354,7 +357,6 @@
     .k-select__trigger--readonly
   ) {
   border-color: var(--kreati-severity-primary);
-  border-width: 0.1875rem;
 }
 
 .k-select__trigger:focus:not(.k-select__trigger--disabled) .k-select__icon,
@@ -397,7 +399,6 @@
     .k-select__trigger--disabled
   ):not(.k-select__trigger--readonly) {
   border-color: var(--kreati-severity-danger);
-  border-width: 0.1875rem;
 }
 
 .k-select__trigger--error .k-select__floating-label--active {
@@ -434,7 +435,58 @@
     .k-select__trigger--disabled
   ):not(.k-select__trigger--readonly) {
   border-color: var(--kreati-severity-success);
+}
+
+.k-select--floating .k-select__trigger {
+  padding: 0.0625rem;
+}
+
+.k-select--floating .k-select__trigger:has(> .k-select__legend) {
+  padding-top: 0;
+}
+.k-select--floating
+  .k-select__trigger:focus:not(.k-select__trigger--disabled):not(
+    .k-select__trigger--readonly
+  ),
+.k-select--floating
+  .k-select__trigger.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  ):not(.k-select__trigger--readonly) {
   border-width: 0.1875rem;
+  padding: 0;
+}
+
+.k-select--stacked
+  .k-select__trigger:focus:not(.k-select__trigger--disabled):not(
+    .k-select__trigger--readonly
+  ),
+.k-select--stacked
+  .k-select__trigger.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  ):not(.k-select__trigger--readonly) {
+  box-shadow: inset 0 0 0 0.0625rem var(--kreati-severity-primary);
+}
+
+.k-select--stacked
+  .k-select__trigger--error:focus:not(.k-select__trigger--disabled):not(
+    .k-select__trigger--readonly
+  ),
+.k-select--stacked
+  .k-select__trigger--error.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  ):not(.k-select__trigger--readonly) {
+  box-shadow: inset 0 0 0 0.0625rem var(--kreati-severity-danger);
+}
+
+.k-select--stacked
+  .k-select__trigger--success:focus:not(.k-select__trigger--disabled):not(
+    .k-select__trigger--readonly
+  ),
+.k-select--stacked
+  .k-select__trigger--success.k-select__trigger--open:not(
+    .k-select__trigger--disabled
+  ):not(.k-select__trigger--readonly) {
+  box-shadow: inset 0 0 0 0.0625rem var(--kreati-severity-success);
 }
 
 .k-select__trigger--success .k-select__floating-label--active {

@@ -293,15 +293,22 @@
   border-radius: var(--kreati-radius-sm);
   background-color: transparent;
   font-family: var(--kreati-font-family);
-  transition: var(--kreati-transition);
+  transition:
+    var(--kreati-transition),
+    border-width 0s,
+    padding 0s;
   box-sizing: border-box;
-  padding: 0;
+  padding: 0.0625rem;
   min-width: 0;
 }
 
 .k-input__fieldset--full-width {
   display: flex;
   width: 100%;
+}
+
+.k-input__fieldset:has(> .k-input__legend) {
+  padding-top: 0;
 }
 
 /* ============================================
@@ -490,6 +497,7 @@
   ) {
   border-color: var(--kreati-severity-primary);
   border-width: 0.1875rem;
+  padding: 0;
 }
 
 .k-input__fieldset:focus-within:not(.k-input__fieldset--disabled)
@@ -515,6 +523,7 @@
   ) {
   border-color: var(--kreati-severity-danger);
   border-width: 0.1875rem;
+  padding: 0;
 }
 
 .k-input__fieldset--error:focus-within .k-input__floating-label,
@@ -540,6 +549,7 @@
   ) {
   border-color: var(--kreati-severity-success);
   border-width: 0.1875rem;
+  padding: 0;
 }
 
 .k-input__fieldset--success:focus-within .k-input__floating-label,

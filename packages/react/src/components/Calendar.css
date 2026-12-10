@@ -434,7 +434,10 @@
   border-radius: var(--kreati-radius-sm);
   background-color: transparent;
   font-family: var(--kreati-font-family);
-  transition: var(--kreati-transition);
+  transition:
+    var(--kreati-transition),
+    border-width 0s,
+    padding 0s;
   box-sizing: border-box;
   cursor: pointer;
   outline: none;
@@ -635,7 +638,6 @@
     .k-calendar__trigger--readonly
   ) {
   border-color: var(--kreati-severity-primary);
-  border-width: 0.1875rem;
 }
 .k-calendar__trigger:focus:not(.k-calendar__trigger--disabled)
   .k-calendar__input-icon,
@@ -663,7 +665,6 @@
     .k-calendar__trigger--disabled
   ):not(.k-calendar__trigger--readonly) {
   border-color: var(--kreati-severity-danger);
-  border-width: 0.1875rem;
 }
 .k-calendar__trigger--error .k-calendar__floating-label--active {
   color: var(--kreati-severity-danger);
@@ -688,7 +689,58 @@
     .k-calendar__trigger--disabled
   ):not(.k-calendar__trigger--readonly) {
   border-color: var(--kreati-severity-success);
+}
+
+.k-calendar--floating .k-calendar__trigger {
+  padding: 0.0625rem;
+}
+
+.k-calendar--floating .k-calendar__trigger:has(> .k-calendar__legend) {
+  padding-top: 0;
+}
+.k-calendar--floating
+  .k-calendar__trigger:focus:not(.k-calendar__trigger--disabled):not(
+    .k-calendar__trigger--readonly
+  ),
+.k-calendar--floating
+  .k-calendar__trigger.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  ):not(.k-calendar__trigger--readonly) {
   border-width: 0.1875rem;
+  padding: 0;
+}
+
+.k-calendar--stacked
+  .k-calendar__trigger:focus:not(.k-calendar__trigger--disabled):not(
+    .k-calendar__trigger--readonly
+  ),
+.k-calendar--stacked
+  .k-calendar__trigger.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  ):not(.k-calendar__trigger--readonly) {
+  box-shadow: inset 0 0 0 0.0625rem var(--kreati-severity-primary);
+}
+
+.k-calendar--stacked
+  .k-calendar__trigger--error:focus:not(.k-calendar__trigger--disabled):not(
+    .k-calendar__trigger--readonly
+  ),
+.k-calendar--stacked
+  .k-calendar__trigger--error.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  ):not(.k-calendar__trigger--readonly) {
+  box-shadow: inset 0 0 0 0.0625rem var(--kreati-severity-danger);
+}
+
+.k-calendar--stacked
+  .k-calendar__trigger--success:focus:not(.k-calendar__trigger--disabled):not(
+    .k-calendar__trigger--readonly
+  ),
+.k-calendar--stacked
+  .k-calendar__trigger--success.k-calendar__trigger--open:not(
+    .k-calendar__trigger--disabled
+  ):not(.k-calendar__trigger--readonly) {
+  box-shadow: inset 0 0 0 0.0625rem var(--kreati-severity-success);
 }
 .k-calendar__trigger--success .k-calendar__floating-label--active {
   color: var(--kreati-severity-success);

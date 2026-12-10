@@ -40,6 +40,10 @@
   max-height: 0;
 }
 
+.k-input-group__input .k-input__fieldset:has(> .k-input__legend) {
+  padding-top: 0.0625rem;
+}
+
 /* Remove border on the side touching the addon */
 .k-input-group__input--has-prefix .k-input__fieldset,
 .k-input-group__input--has-prefix .k-input__container {
@@ -49,6 +53,13 @@
 .k-input-group__input--has-suffix .k-input__fieldset,
 .k-input-group__input--has-suffix .k-input__container {
   border-right: none;
+}
+
+.k-input-group__input--has-prefix .k-input__fieldset {
+  padding-left: 0;
+}
+.k-input-group__input--has-suffix .k-input__fieldset {
+  padding-right: 0;
 }
 
 /* No prefix: restore left radius */
@@ -97,16 +108,20 @@
 
 /* Focus: match Input border */
 .k-input-group__row:focus-within .k-input-group__addon {
-  border-color: var(--kreati-severity-primary);
-  border-width: 0.1875rem;
+  --k-input-group-ring: var(--kreati-severity-primary);
+  border-color: var(--k-input-group-ring);
 }
-
-/* Compensate padding when border grows */
 .k-input-group__row:focus-within .k-input-group__addon--prefix {
-  padding-right: 0;
+  box-shadow:
+    inset 0.0625rem 0 0 var(--k-input-group-ring),
+    inset 0 0.0625rem 0 var(--k-input-group-ring),
+    inset 0 -0.0625rem 0 var(--k-input-group-ring);
 }
 .k-input-group__row:focus-within .k-input-group__addon--suffix {
-  padding-left: 0;
+  box-shadow:
+    inset -0.0625rem 0 0 var(--k-input-group-ring),
+    inset 0 0.0625rem 0 var(--k-input-group-ring),
+    inset 0 -0.0625rem 0 var(--k-input-group-ring);
 }
 
 /* Error */
@@ -115,7 +130,7 @@
 }
 
 .k-input-group__row--error:focus-within .k-input-group__addon {
-  border-color: var(--kreati-severity-danger);
+  --k-input-group-ring: var(--kreati-severity-danger);
 }
 
 /* Success */
@@ -124,7 +139,7 @@
 }
 
 .k-input-group__row--success:focus-within .k-input-group__addon {
-  border-color: var(--kreati-severity-success);
+  --k-input-group-ring: var(--kreati-severity-success);
 }
 
 /* ─── Addon with Button ──────────────────────────────────────────── */
